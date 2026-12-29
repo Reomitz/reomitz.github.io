@@ -1,1 +1,1462 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Penanganan Flora dan Fauna Dilindungi di Kalimantan Timur (2016-2026)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F6F7F4;
+      --surface: #FFFFFF;
+      --surface-soft: #ECEFE9;
+      --border: rgba(24, 78, 44, 0.14);
+      --border-strong: rgba(24, 78, 44, 0.28);
 
+      --forest: #184E2C;
+      --forest-mid: #2D6A4F;
+      --forest-tint: #E6F0EA;
+
+      --text: #1B241E;
+      --text-muted: #526158;
+
+      /* IUCN colors */
+      --cr: #B91C1C;
+      --cr-bg: #FEE2E2;
+      --en: #C2410C;
+      --en-bg: #FFEDD5;
+      --vu: #B45309;
+      --vu-bg: #FEF3C7;
+      --ntlc: #0F766E;
+      --ntlc-bg: #CCFBF1;
+      --multi: #475569;
+      --multi-bg: #E2E8F0;
+
+      /* Action badge colors */
+      --act-law: #991B1B;
+      --act-law-bg: #FEE2E2;
+      --act-rehab: #166534;
+      --act-rehab-bg: #DCFCE7;
+      --act-evac: #1D4ED8;
+      --act-evac-bg: #DBEAFE;
+
+      --radius: 16px;
+      --radius-sm: 10px;
+      --shadow: 0 8px 26px rgba(24, 78, 44, 0.05);
+      --shadow-hover: 0 14px 34px rgba(24, 78, 44, 0.1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .serif {
+      font-family: 'Lora', Georgia, 'Times New Roman', serif;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 22px;
+    }
+
+    /* Header */
+    .hero {
+      background: linear-gradient(155deg, #184E2C 0%, #205D39 58%, #2D6A4F 100%);
+      color: #F6F7F4;
+      padding: 44px 0 38px;
+      border-bottom: 4px solid #D9A406;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: #BBF7D0;
+      margin-bottom: 12px;
+    }
+
+    .hero h1 {
+      font-family: 'Lora', Georgia, serif;
+      font-size: clamp(1.75rem, 3.6vw, 2.65rem);
+      line-height: 1.18;
+      font-weight: 700;
+      max-width: 920px;
+      margin-bottom: 12px;
+      color: #FFFFFF;
+    }
+
+    .hero-sub {
+      font-size: 0.96rem;
+      color: rgba(246, 247, 244, 0.88);
+      max-width: 780px;
+      margin-bottom: 24px;
+    }
+
+    .hero-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .stat-pill {
+      background: rgba(255, 255, 255, 0.11);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 12px;
+      padding: 10px 16px;
+      min-width: 150px;
+    }
+
+    .stat-pill .num {
+      font-family: 'Lora', Georgia, serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: #FFFFFF;
+      line-height: 1.15;
+    }
+
+    .stat-pill .lbl {
+      font-size: 0.74rem;
+      color: rgba(246, 247, 244, 0.78);
+      margin-top: 2px;
+    }
+
+    /* Main spacing */
+    main {
+      padding: 28px 0 48px;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 22px;
+    }
+
+    .panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .panel-title {
+      font-size: 0.8rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--forest);
+    }
+
+    .panel-hint {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    /* 1. Interactive Horizontal Timeline (2016-2026) */
+    .timeline-scroll {
+      overflow-x: auto;
+      padding-bottom: 8px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .timeline-track {
+      display: grid;
+      grid-template-columns: repeat(10, minmax(64px, 1fr));
+      gap: 8px;
+      align-items: start;
+      min-width: 680px;
+      padding-top: 12px;
+      position: relative;
+    }
+
+    .tl-node {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      padding: 6px 4px;
+      border-radius: 12px;
+      transition: background-color 0.18s ease, transform 0.18s ease;
+      font-family: inherit;
+    }
+
+    .tl-node:hover {
+      background: var(--forest-tint);
+      transform: translateY(-2px);
+    }
+
+    .tl-node.active {
+      background: var(--forest-tint);
+      outline: 2px solid var(--forest);
+    }
+
+    .tl-node.gap {
+      cursor: pointer;
+    }
+
+    .tl-count {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--forest);
+      margin-bottom: 5px;
+      height: 16px;
+    }
+
+    .tl-node.gap .tl-count {
+      color: #94A3B8;
+      font-weight: 600;
+    }
+
+    .tl-bar-slot {
+      width: 100%;
+      height: 108px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .tl-bar {
+      width: 30px;
+      border-radius: 8px 8px 3px 3px;
+      background: linear-gradient(180deg, #2D6A4F 0%, #184E2C 100%);
+      transition: height 0.35s ease, opacity 0.2s ease, background 0.2s ease;
+      position: relative;
+    }
+
+    .tl-bar.has-cr {
+      background: linear-gradient(180deg, #B91C1C 0%, #7F1D1D 100%);
+    }
+
+    .tl-node.gap .tl-bar {
+      height: 22px !important;
+      background: #F1F5F9;
+      border: 1.5px dashed #94A3B8;
+    }
+
+    .tl-node.dimmed .tl-bar {
+      opacity: 0.25;
+    }
+
+    .tl-year {
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-top: 8px;
+      padding-top: 6px;
+      border-top: 2px solid var(--border-strong);
+      width: 100%;
+      text-align: center;
+    }
+
+    .tl-node.gap .tl-year {
+      color: #64748B;
+      border-top-style: dashed;
+      border-top-color: #CBD5E1;
+    }
+
+    .tl-gap-lbl {
+      font-size: 0.61rem;
+      color: #64748B;
+      line-height: 1.2;
+      text-align: center;
+      margin-top: 3px;
+    }
+
+    .tl-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    .tl-legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .leg-swatch {
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      display: inline-block;
+    }
+
+    /* 2. Multi-Criteria Filters */
+    .filter-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .chip-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .chip-label {
+      font-size: 0.73rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-right: 4px;
+    }
+
+    .chip {
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .chip:hover {
+      background: var(--surface-soft);
+    }
+
+    .chip.active {
+      background: var(--forest);
+      color: #FFFFFF;
+      border-color: var(--forest);
+    }
+
+    .chip.active[data-iucn="CR"] { background: var(--cr); border-color: var(--cr); }
+    .chip.active[data-iucn="EN"] { background: var(--en); border-color: var(--en); }
+    .chip.active[data-iucn="VU"] { background: var(--vu); border-color: var(--vu); }
+    .chip.active[data-iucn="NTLC"] { background: var(--ntlc); border-color: var(--ntlc); }
+
+    .search-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .search-input-wrap {
+      position: relative;
+      flex: 1 1 260px;
+      max-width: 440px;
+    }
+
+    .search-input-wrap svg {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      border-radius: 10px;
+      padding: 9px 14px 9px 36px;
+      font-family: inherit;
+      font-size: 0.86rem;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .search-input:focus {
+      border-color: var(--forest);
+      background: #FFFFFF;
+      box-shadow: 0 0 0 3px rgba(24, 78, 44, 0.12);
+    }
+
+    .btn-subtle {
+      border: 1px solid var(--border-strong);
+      background: #FFFFFF;
+      color: var(--forest);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background-color 0.16s ease, color 0.16s ease;
+    }
+
+    .btn-subtle:hover {
+      background: var(--forest);
+      color: #FFFFFF;
+    }
+
+    .status-strip {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px 14px;
+      font-size: 0.72rem;
+      color: var(--text);
+      margin-bottom: 14px;
+    }
+    .status-strip .status-arrow-hint {
+      font-weight: 700;
+      font-style: italic;
+    }
+    .status-strip .status-arrow-hint {
+      color: var(--forest);
+    }
+
+    /* 3. Year Accordion Cards */
+    .years-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .year-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .year-card:hover {
+      border-color: var(--border-strong);
+    }
+
+    .year-card.expanded {
+      border-color: var(--forest-mid);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .year-card.gap-card {
+      background: #F4F5F3;
+      border: 1.5px dashed #94A3B8;
+      box-shadow: none;
+    }
+
+    .year-header {
+      width: 100%;
+      background: transparent;
+      border: none;
+      text-align: left;
+      padding: 18px 22px;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 18px;
+      align-items: center;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .year-card.gap-card .year-header {
+      cursor: default;
+      padding: 16px 22px;
+    }
+
+    @media (max-width: 640px) {
+      .year-header {
+        grid-template-columns: auto 1fr;
+        gap: 12px;
+        padding: 15px 16px;
+      }
+      .year-chevron-wrap {
+        display: none;
+      }
+    }
+
+    .year-badge {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-width: 78px;
+      padding: 8px 12px;
+      border-radius: 12px;
+      background: var(--forest);
+      color: #FFFFFF;
+    }
+
+    .year-card.gap-card .year-badge {
+      background: #E2E8F0;
+      color: #475569;
+    }
+
+    .year-badge .y {
+      font-family: 'Lora', Georgia, serif;
+      font-size: 1.38rem;
+      font-weight: 700;
+      line-height: 1.05;
+    }
+
+    .year-badge .c {
+      font-size: 0.68rem;
+      font-weight: 600;
+      opacity: 0.88;
+      margin-top: 2px;
+      white-space: nowrap;
+    }
+
+    .year-summary {
+      min-width: 0;
+    }
+
+    .year-summary-title {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 5px;
+      line-height: 1.35;
+    }
+
+    .year-card.gap-card .year-summary-title {
+      color: #475569;
+      font-weight: 600;
+      font-size: 0.88rem;
+      margin-bottom: 0;
+    }
+
+    .year-badges-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .badge-CR { background: var(--cr-bg); color: var(--cr); border: 1px solid rgba(185, 28, 28, 0.2); }
+    .badge-EN { background: var(--en-bg); color: var(--en); border: 1px solid rgba(194, 65, 12, 0.2); }
+    .badge-VU { background: var(--vu-bg); color: var(--vu); border: 1px solid rgba(180, 83, 9, 0.22); }
+    .badge-NTLC { background: var(--ntlc-bg); color: var(--ntlc); border: 1px solid rgba(15, 118, 110, 0.22); }
+    .badge-MULTI { background: var(--multi-bg); color: var(--multi); border: 1px solid rgba(71, 85, 105, 0.2); }
+
+    .badge-law { background: var(--act-law-bg); color: var(--act-law); }
+    .badge-rehab { background: var(--act-rehab-bg); color: var(--act-rehab); }
+    .badge-evac { background: var(--act-evac-bg); color: var(--act-evac); }
+
+    .year-chevron {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--surface-soft);
+      color: var(--forest);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.22s ease, background-color 0.18s ease;
+    }
+
+    .year-card.expanded .year-chevron {
+      transform: rotate(180deg);
+      background: var(--forest);
+      color: #FFFFFF;
+    }
+
+    .year-body {
+      display: none;
+      border-top: 1px solid var(--border);
+      background: #FAFBFA;
+      padding: 18px 22px 22px;
+    }
+
+    .year-card.expanded .year-body {
+      display: block;
+    }
+
+    @media (max-width: 640px) {
+      .year-body {
+        padding: 14px 16px 18px;
+      }
+    }
+
+    .entries-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .entry-item {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--forest);
+      border-radius: 12px;
+      padding: 16px 18px;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .entry-item:hover {
+      box-shadow: 0 6px 18px rgba(24, 78, 44, 0.06);
+    }
+
+    .entry-item.cat-law { border-left-color: #B91C1C; }
+    .entry-item.cat-rehab { border-left-color: #166534; }
+    .entry-item.cat-evac { border-left-color: #1D4ED8; }
+
+    .entry-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .entry-species {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--forest);
+      line-height: 1.3;
+    }
+
+    .entry-species em {
+      font-weight: 500;
+      font-style: italic;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .entry-note-tag {
+      display: inline-block;
+      margin-top: 4px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: #FEF3C7;
+      color: #92400E;
+      padding: 2px 8px;
+      border-radius: 6px;
+      border: 1px solid rgba(146, 64, 14, 0.22);
+    }
+
+    .entry-meta-line {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      padding-bottom: 8px;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .entry-meta-line strong {
+      color: var(--text);
+    }
+
+    .entry-jumlah {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 5px;
+    }
+
+    .entry-desc {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.62;
+    }
+
+    .empty-box {
+      text-align: center;
+      padding: 40px 20px;
+      background: var(--surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius);
+      color: var(--text-muted);
+    }
+
+    /* Footer */
+    footer {
+      background: var(--forest);
+      color: rgba(246, 247, 244, 0.9);
+      padding: 22px 0;
+      font-size: 0.84rem;
+      line-height: 1.65;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      margin-bottom: 22px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    @media (max-width: 780px) {
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    footer h3 {
+      font-family: 'Lora', Georgia, serif;
+      font-size: 1rem;
+      color: #BBF7D0;
+      margin-bottom: 8px;
+    }
+
+    .iucn-def-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 0.8rem;
+    }
+
+    .iucn-def-list strong {
+      color: #FFFFFF;
+    }
+
+    .footer-source {
+      font-size: 0.8rem;
+      color: rgba(246, 247, 244, 0.82);
+    }
+  </style>
+</head>
+<body>
+  <!-- Hero -->
+  <header class="hero">
+    <div class="container">
+      <h1>Penanganan Flora dan Fauna Dilindungi di Kalimantan Timur (2016-2026)</h1>
+      <p class="hero-sub">
+        Sepanjang 10 tahun terakhir petugas gabungan mengungkap perdagangan ilegal yang mengincar flora dan fauna dari Kaltim. Khusus flora, kayu ulin masih menjadi primadona. Namun fauna begitu beragam. Mulai dari beruang, rangkong, hingga orangutan.
+      </p>
+      <div class="hero-stats">
+        <div class="stat-pill">
+          <div class="num tabular">&gt;1.300 m³ &amp; 1.325 Batang</div>
+          <div class="lbl">barang bukti kayu ulin &amp; meranti</div>
+        </div>
+        <div class="stat-pill">
+          <div class="num tabular">865 Ekor</div>
+          <div class="lbl">burung hidup (sitaan &amp; penanganan)</div>
+        </div>
+        <div class="stat-pill">
+          <div class="num tabular">150 Kepala · 360 kg</div>
+          <div class="lbl">paruh enggang &amp; sisik trenggiling</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- 1. Interactive Horizontal Timeline -->
+    <section class="panel" aria-label="Garis waktu kronologis interaktif 2016–2026">
+      <div class="panel-head">
+        <span class="panel-title">Garis Waktu Kronologis (2016–2026)</span>
+        <span class="panel-hint">Klik salah satu tahun untuk melompat &amp; membuka ringkasan kejadian</span>
+      </div>
+      <div class="timeline-scroll">
+        <div id="timelineTrack" class="timeline-track"></div>
+      </div>
+      <div class="tl-legend">
+        <span class="tl-legend-item"><span class="leg-swatch" style="background:#B91C1C;"></span> Memuat satwa berstatus CR (Kritis)</span>
+        <span class="tl-legend-item"><span class="leg-swatch" style="background:#184E2C;"></span> Kasus / penanganan satwa dilindungi lainnya</span>
+      </div>
+    </section>
+
+    <!-- 2. Multi-Criteria Filters -->
+    <section class="panel" aria-label="Filter dan pencarian kronologi">
+      <div class="filter-grid">
+        <div class="filter-row">
+          <div class="chip-group" id="actionFilters" role="group" aria-label="Filter jenis tindakan">
+            <span class="chip-label">Jenis Tindakan:</span>
+            <button type="button" class="chip active" data-action="ALL">Semua</button>
+            <button type="button" class="chip" data-action="law">Penindakan / Pidana</button>
+            <button type="button" class="chip" data-action="rehab">Pelepasliaran / Rehabilitasi</button>
+            <button type="button" class="chip" data-action="evac">Evakuasi / Serah Terima</button>
+          </div>
+        </div>
+        <div class="filter-row">
+          <div class="chip-group" id="iucnFilters" role="group" aria-label="Filter status IUCN">
+            <span class="chip-label">Status IUCN:</span>
+            <button type="button" class="chip active" data-iucn="ALL">Semua</button>
+            <button type="button" class="chip" data-iucn="CR">CR (Kritis)</button>
+            <button type="button" class="chip" data-iucn="EN">EN (Genting)</button>
+            <button type="button" class="chip" data-iucn="VU">VU (Rentan)</button>
+            <button type="button" class="chip" data-iucn="NTLC">NT / LC</button>
+          </div>
+        </div>
+        <div class="search-row">
+          <div class="search-input-wrap">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+            <input type="text" id="searchInput" class="search-input" placeholder='Cari flora/fauna atau lokasi (misal: "ulin", "enggang", "Samarinda", "orangutan")' aria-label="Cari catatan kronologi" />
+          </div>
+          <button type="button" class="btn-subtle" id="btnShowAllYears">Tampilkan Semua Tahun</button>
+          <button type="button" class="btn-subtle" id="btnToggleExpandAll">Buka Semua Kartu</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Status readout -->
+    <div class="status-strip">
+      <span class="status-arrow-hint">klik panah ke bawah untuk detail lebih lanjut</span>
+    </div>
+
+    <!-- 3. Accordion Year Cards -->
+    <section id="yearsList" class="years-list" aria-label="Daftar kronologi per tahun"></section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-source">
+        <strong>Sumber:</strong> Kompilasi Data Terbuka BKSDA Kalimantan Timur, Balai Gakkum Kehutanan Wilayah Kalimantan, Balai Karantina, Kepolisian, &amp; Mitra Konservasi
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const CHRONOLOGY_DATA = [
+      {
+        year: 2016,
+        isGap: false,
+        subtitle: '1 Kasus',
+        entries: [
+          {
+            species: 'Burung Enggang / Rangkong',
+            scientific: 'Famili Bucerotidae',
+            legal: 'Dilindungi (P.106/2018)',
+            iucnLabel: 'IUCN: Critically Endangered (CR)*',
+            iucnTags: ['CR'],
+            action: 'law',
+            actionLabel: 'Penindakan / Pidana',
+            jumlah: 'Penindakan (150 kepala/paruh enggang kering)',
+            desc: 'Penyelundupan Paruh Enggang / Red Ivory (Bandara Sepinggan Balikpapan, rilis awal 2016). BKSDA Kaltim dan petugas bandara menyita 3 dus berisi total 150 kepala enggang kering yang hendak diselundupkan ke luar negeri.'
+          }
+        ]
+      },
+      {
+        year: 2017,
+        isGap: false,
+        subtitle: '2 Kasus digabung',
+        entries: [
+          {
+            species: 'Beruang Madu',
+            scientific: 'Helarctos malayanus',
+            legal: 'Dilindungi (P.106/2018)',
+            iucnLabel: 'IUCN: Vulnerable (VU)',
+            iucnTags: ['VU'],
+            action: 'law',
+            actionLabel: 'Penindakan / Pidana',
+            jumlah: '1 perkara (1 tersangka S, usia 27 th; ratusan organ tubuh)',
+            desc: 'Pengungkapan Perdagangan Organ (Samarinda, Nov 2017). BKSDA Kaltim, Balai Gakkum, dan Bea Cukai menyita 2 tengkorak, 270 potong tulang, 1.087 kuku, 67 gigi taring, dan 24 kantong empedu beruang madu siap edar.'
+          },
+          {
+            species: 'Burung Berkicau (Jalak, Beo, Cendet, Kacer)',
+            scientific: '',
+            legal: 'Sebagian Dilindungi',
+            iucnLabel: 'IUCN: LC / NT (Tiong Emas)',
+            iucnTags: ['NTLC'],
+            action: 'law',
+            actionLabel: 'Penindakan / Pidana',
+            jumlah: '1 operasi (426 ekor burung dalam 34 boks)',
+            desc: 'Penggagalan Pengiriman Tanpa Dokumen (Pelabuhan Samarinda, Nov 2017). BKSDA Kaltim dan Karantina menggagalkan pengiriman ilegal tujuan Sulawesi berisi 240 Jalak, 112 Beo, 60 Cendet, dan 14 Kacer.'
+          }
+        ]
+      },
+      {
+        year: 2019,
+        isGap: false,
+        subtitle: '2 Kasus digabung',
+        entries: [
+          {
+            species: 'Tumbuhan & Satwa Liar (TSL) Dilindungi (Lintas Spesies Kaltim)',
+            scientific: '',
+            legal: 'Dilindungi (P.106/2018)',
+            iucnLabel: 'Beragam Status IUCN',
+            iucnTags: ['MULTI'],
+            action: 'law',
+            actionLabel: 'Penindakan / Pidana',
+            jumlah: '2 perkara pidana (tercatat sepanjang tahun 2019)',
+            desc: 'Catatan Penegakan Hukum Gakkum Kaltim (2019). Balai Gakkum LHK Wilayah Kalimantan mencatat 2 perkara perdagangan TSL dilindungi di Kalimantan Timur yang diproses secara hukum sepanjang 2019.'
+          },
+          {
+            species: 'Kayu Ulin &amp; Kayu Meranti',
+            scientific: 'Eusideroxylon zwageri &amp; Shorea spp.',
+            legal: 'Non-P.106/2018 (diatur ketat UU No. 18/2013 jo. UU No. 6/2023)',
+            iucnLabel: 'IUCN: VU (Ulin) / VU–CR (Meranti)',
+            iucnTags: ['VU', 'CR'],
+            action: 'law',
+            actionLabel: 'Penindakan / Pidana',
+            jumlah: '>1.300 m³ kayu olahan (nilai sekitar Rp6 miliar)',
+            desc: 'Penyitaan 6 Gudang TPT-KO (Samarinda, Kutai Kartanegara, &amp; Kutai Barat, Nov 2019): Gakkum KLHK menyita lebih dari 1.300 m³ kayu olahan ilegal jenis ulin dan meranti yang rencananya akan dikirim melalui Pelabuhan Semayang, Balikpapan.'
+          }
+        ]
+      },
+      {
+        year: 2020,
+        isGap: false,
+        subtitle: '3 Kasus digabung',
+        entries: [
+          {
+            species: 'Burung Enggang / Julang Jambul Hitam',
+            scientific: 'Rhabdotorrhinus corrugatus',
+            legal: 'Dilindungi (P.106/2018)',
+            iucnLabel: 'IUCN: Endangered (EN)',
+            iucnTags: ['EN'],
+            action: 'law',
+            actionLabel: 'Penindakan / Pidana',
+            jumlah: '1 perkara (1 tersangka S; 5 ekor rangkong hidup)',
+            desc: 'Perdagangan Daring Rangkong Hidup (Sungai Kunjang, Samarinda, Jun 2020). SPORC Brigade Enggang, BKSDA Kaltim, dan Polresta Samarinda menyita 5 ekor Julang Jambul Hitam hidup yang dipasok dari hutan Kutai Timur.'
+          },
+          {
+            species: 'Elang Ikan Kepala Kelabu',
+            scientific: 'Ichthyophaga ichthyaetus',
+            legal: 'Dilindungi (P.106/2018)',
+            iucnLabel: 'IUCN: Near Threatened (NT)',
+            iucnTags: ['NTLC'],
+            action: 'law',
+            actionLabel: 'Penindakan / Pidana',
+            jumlah: '1 sitaan (1 ekor elang hidup)',
+            desc: 'Penyitaan Perdagangan Daring (Samarinda, Jun 2020). Dalam rangkaian operasi penindakan daring di Samarinda, tim gabungan menyita 1 ekor Elang Ikan Kepala Kelabu yang dipasok dari Kalimantan Selatan.'
+          },
+          {
+            species: 'Burung Berkicau (Cucak Hijau & Kicau Lokal)',
+            scientific: '',
+            legal: 'Dilindungi (P.106/2018)',
+            iucnLabel: 'IUCN: Near Threatened (NT)',
+            iucnTags: ['NTLC'],
+            action: 'law',
+            actionLabel: 'Penindakan / Pidana',
+            jumlah: '1 perkara & 4 kasus Sem-I (167 ekor burung berkicau)',
+            desc: 'Sindikat Perdagangan Daring & Lonjakan Kasus (Samarinda & Berau, Jun 2020). Balai Gakkum menyita 167 ekor burung asal Berau yang dijual daring Rp150.000–Rp300.000/ekor; total tercatat 4 kasus TSL di Kaltim pada Semester I 2020 (naik 100% dari 2019).'
+          }
+        ]
+      },
+      {
+        year: 2021,
+        isGap: false,
+        subtitle: '2 Kasus digabung',
+        entries: [
+          {
+            species: 'Orangutan Kalimantan',
+            scientific: 'Pongo pygmaeus',
+            legal: 'Dilindungi (P.106/2018)',
+            iucnLabel: 'IUCN: Critically Endangered (CR)',
+            iucnTags: ['CR'],
+            action: 'law',
+            actionLabel: 'Penindakan / Pidana',
+            jumlah: '1 perkara pidana (2 terpidana; 1 bayi orangutan)',
+            desc: 'Penggerebekan & Vonis Perdagangan Bayi Orangutan (Samarinda, Apr–Sep 2021). Mabes Polri dan COP menyelamatkan 1 bayi orangutan di dalam ember; PN Samarinda memvonis penjual utama 2,5 tahun penjara dan perantara 1 tahun penjara.'
+          },
+          {
+            species: 'Burung Berkicau (Cucak Hijau, Cililin, Beo, Serindit)',
+            scientific: '',
+            legal: 'Dilindungi (P.106/2018)',
+            iucnLabel: 'IUCN: NT / LC',
+            iucnTags: ['NTLC'],
+            action: 'rehab',
+            actionLabel: 'Pelepasliaran / Rehabilitasi',
+            jumlah: '3 tersangka (247 ekor burung sitaan)',
+            desc: 'Pelepasliaran Barang Bukti Sitaan (Samarinda, Jul 2021). Balai Gakkum, BKSDA Kaltim, dan Polresta Samarinda melepasliarkan 213 Cucak Hijau, 17 Cililin, 12 Beo, dan 5 Serindit hasil operasi perdagangan ilegal.'
+          }
+        ]
+      },
+      {
+        year: 2022,
+        isGap: false,
+        subtitle: '2 Kasus digabung · Memuat Akumulasi 2012–2022',
+        entries: [
+          {
+            species: 'Orangutan Kalimantan',
+            scientific: 'Pongo pygmaeus',
+            note: 'Catatan: Akumulasi 2012–2022, Laporan 2022',
+            legal: 'Dilindungi (P.106/2018)',
+            iucnLabel: 'IUCN: Critically Endangered (CR)',
+            iucnTags: ['CR'],
+            action: 'rehab',
+            actionLabel: 'Pelepasliaran / Rehabilitasi',
+            jumlah: '121 individu (dari 500 orangutan di Kalimantan)',
+            desc: 'Pelepasliaran Dekade Rehabilitasi (BOSF & BKSDA, Laporan 2022). Dalam kurun satu dekade, 121 orangutan korban perdagangan ilegal, pemeliharaan warga, dan konflik lahan dilepasliarkan ke Hutan Kehje Sewen, Kaltim.'
+          },
+          {
+            species: 'Orangutan Kalimantan',
+            scientific: 'Pongo pygmaeus',
+            legal: 'Dilindungi (P.106/2018)',
+            iucnLabel: 'IUCN: Critically Endangered (CR)',
+            iucnTags: ['CR'],
+            action: 'rehab',
+            actionLabel: 'Pelepasliaran / Rehabilitasi',
+            jumlah: '5 individu (4 rehabilitasi; 1 translokasi)',
+            desc: 'Penyelamatan & Translokasi Habitat (Kukar & Kutim, 2022). BKSDA Kaltim dan BOSF mengevakuasi 4 orangutan masuk pusat rehabilitasi Samboja Lestari serta mentranslokasi 1 orangutan jantan dewasa dari Desa Jonggon ke TN Kutai.'
+          }
+        ]
+      },
+      {
+        year: 2023,
+        isGap: false,
+        subtitle: '1 Kasus',
+        entries: [
+          {
+            species: 'Trenggiling',
+            scientific: 'Manis javanica',
+            legal: 'Dilindungi (P.106/2018)',
+            iucnLabel: 'IUCN: Critically Endangered (CR)',
+            iucnTags: ['CR'],
+            action: 'law',
+            actionLabel: 'Penindakan / Pidana',
+            jumlah: '1 jaringan sindikat (1 tersangka AT; 360 kg sisik trenggiling)',
+            desc: 'Pengungkapan Sindikat Sisik Trenggiling (Loa Janan Ilir, Samarinda, Jul 2023). Gakkum Kalimantan mengungkap sindikat penyelundupan 360 kg sisik trenggiling jaringan Kalsel–Kaltim dengan meringkus tersangka AT (34).'
+          }
+        ]
+      },
+      {
+        year: 2024,
+        isGap: false,
+        subtitle: '1 Kasus',
+        entries: [
+          {
+            species: 'Burung Paruh Bengkok (Kakatua Jambul Kuning, Kakatua Raja, Nuri Kepala Hitam)',
+            scientific: '',
+            legal: 'Dilindungi (P.106/2018)',
+            iucnLabel: 'IUCN: CR (Kakatua Jambul Kuning)',
+            iucnTags: ['CR'],
+            action: 'law',
+            actionLabel: 'Penindakan / Pidana',
+            jumlah: '1 perkara (4 tersangka; 14 ekor burung)',
+            desc: 'Penggagalan Penyelundupan Lintas Daerah (Bontang, Feb 2024). Karantina Kaltim dan Gakkum BKSDA Kaltim menyita 6 Kakatua Jambul Kuning, 5 Nuri Kepala Hitam, dan 3 Kakatua Raja beserta 4 pelaku penyelundupan.'
+          }
+        ]
+      },
+      {
+        year: 2025,
+        isGap: false,
+        subtitle: '1 Kasus',
+        entries: [
+          {
+            species: 'Kayu Ulin',
+            scientific: 'Eusideroxylon zwageri',
+            legal: 'Non-P.106/2018 (diatur ketat UU No. 18/2013 jo. UU No. 6/2023)',
+            iucnLabel: 'IUCN: Vulnerable (VU)',
+            iucnTags: ['VU'],
+            action: 'law',
+            actionLabel: 'Penindakan / Pidana',
+            jumlah: '120 batang kayu ulin',
+            desc: 'Penindakan Jual Beli Kayu Ilegal (Jl. Poros Bontang–Sangatta, Kutai Timur, Ags 2025): Tim Balai Gakkum Kehutanan Wilayah Kalimantan bersama Balai Taman Nasional Kutai mengamankan pelaku usaha beserta 120 batang kayu ulin tanpa dokumen sah.'
+          }
+        ]
+      },
+      {
+        year: 2026,
+        isGap: false,
+        subtitle: '8 Kasus digabung',
+        entries: [
+          {
+            species: 'Burung Enggang / Kangkareng Hitam',
+            scientific: 'Anthracoceros malayanus',
+            legal: 'Dilindungi (P.106/2018)',
+            iucnLabel: 'IUCN: Vulnerable (VU)',
+            iucnTags: ['VU'],
+            action: 'evac',
+            actionLabel: 'Evakuasi / Serah Terima',
+            jumlah: '1 evakuasi (1 ekor Kangkareng Hitam)',
+            desc: 'Evakuasi Satwa Lepas Peliharaan Ilegal (Tanjung Redeb, Berau, Ags 2026). Seksi KSDA Wilayah I Berau BKSDA Kaltim mengamankan 1 Kangkareng Hitam dan menitiprawatkannya ke PRS CAN.'
+          },
+          {
+            species: 'Gading Gajah & Tanduk Rusa (Opsetan / Bagian Tubuh Satwa)',
+            scientific: '',
+            legal: 'Dilindungi (P.106/2018)',
+            iucnLabel: 'IUCN: EN / VU',
+            iucnTags: ['EN', 'VU'],
+            action: 'evac',
+            actionLabel: 'Evakuasi / Serah Terima',
+            jumlah: '1 serah terima (1 pasang gading & 1 pasang tanduk)',
+            desc: 'Penyerahan Barang Hasil Penindakan Perbatasan (Nunukan, Ags 2026). Bea Cukai Nunukan menyerahkan barang bukti sitaan berupa sepasang gading gajah dan sepasang tanduk rusa ke Resor KSDA Tarakan BKSDA Kaltim.'
+          },
+          {
+            species: 'Elang Bondol & Elang Sulawesi',
+            scientific: '',
+            legal: 'Dilindungi (P.106/2018)',
+            iucnLabel: 'IUCN: EN (Elang Sulawesi) / LC',
+            iucnTags: ['EN', 'NTLC'],
+            action: 'evac',
+            actionLabel: 'Evakuasi / Serah Terima',
+            jumlah: '4 individu (2 serahan warga; 2 evakuasi bencana)',
+            desc: 'Penyerahan Sukarela & Evakuasi (Nunukan & Kaltim, Ags–Sep 2026). Penyerahan sukarela 1 Elang Bondol & 1 Elang Sulawesi ke Resor KSDA Nunukan (Ags 2026), serta evakuasi 2 Elang terdampak karhutla Kaltim (Ags–Sep 2026).'
+          },
+          {
+            species: 'Orangutan Kalimantan',
+            scientific: 'Pongo pygmaeus',
+            legal: 'Dilindungi (P.106/2018)',
+            iucnLabel: 'IUCN: Critically Endangered (CR)',
+            iucnTags: ['CR'],
+            action: 'evac',
+            actionLabel: 'Evakuasi / Serah Terima',
+            jumlah: '19 individu (termasuk 11 individu di Samboja)',
+            desc: 'Evakuasi Darurat Kemarau & Karhutla (Kaltim, Ags–Sep 2026). BKSDA Kaltim menyelamatkan 19 orangutan, termasuk evakuasi khusus 11 individu dari Sekolah Hutan YJP KHDTK Samboja ke karantina Km 38 akibat asap karhutla.'
+          },
+          {
+            species: 'Primata Endemik Lainnya (Kukang, Bekantan, Tarsius, Lutung)',
+            scientific: '',
+            legal: 'Dilindungi (P.106/2018)',
+            iucnLabel: 'IUCN: EN (Bekantan) / VU (Kukang)',
+            iucnTags: ['EN', 'VU'],
+            action: 'evac',
+            actionLabel: 'Evakuasi / Serah Terima',
+            jumlah: '11 individu (5 Kukang, 3 Lutung Kelabu, 1 Bekantan, 1 Tarsius, 1 Lutung Merah)',
+            desc: 'Evakuasi Darurat Bencana & Konflik Lahan (7 Kab/Kota di Kaltim, Ags–Sep 2026). BKSDA Kaltim mengevakuasi 11 primata dilindungi dari area terdampak kemarau, karhutla, dan pemukiman warga.'
+          },
+          {
+            species: 'Trenggiling & Beruang Madu',
+            scientific: 'Manis javanica & Helarctos malayanus',
+            legal: 'Dilindungi (P.106/2018)',
+            iucnLabel: 'IUCN: CR (Trenggiling) / VU (Beruang)',
+            iucnTags: ['CR', 'VU'],
+            action: 'evac',
+            actionLabel: 'Evakuasi / Serah Terima',
+            jumlah: '7 individu (6 Trenggiling & 1 Beruang Madu)',
+            desc: 'Evakuasi Darurat Kemarau & Karhutla (7 Kab/Kota di Kaltim, Ags–Sep 2026). BKSDA Kaltim mengevakuasi 6 individu trenggiling dan 1 individu beruang madu yang keluar dari habitat terdampak kebakaran hutan.'
+          },
+          {
+            species: 'Kayu Ulin',
+            scientific: 'Eusideroxylon zwageri',
+            legal: 'Non-P.106/2018 (diatur ketat UU No. 18/2013 jo. UU No. 6/2023)',
+            iucnLabel: 'IUCN: Vulnerable (VU)',
+            iucnTags: ['VU'],
+            action: 'law',
+            actionLabel: 'Penindakan / Pidana',
+            jumlah: 'Barang bukti kayu ulin antar pulau (jumlah batang tidak dirinci)',
+            desc: 'Pembongkaran Perdagangan Kayu Ilegal Antar Pulau (Balikpapan, Apr 2026): Sinergi Gakkum Kehutanan, Lantamal Balikpapan, dan Ditreskrimsus Polda Kaltim menggagalkan pengiriman kayu ulin ilegal antar pulau.'
+          },
+          {
+            species: 'Kayu Ulin &amp; Kayu Meranti',
+            scientific: 'Eusideroxylon zwageri &amp; Shorea spp.',
+            legal: 'Non-P.106/2018 (diatur ketat UU No. 18/2013 jo. UU No. 6/2023)',
+            iucnLabel: 'IUCN: VU (Ulin) / VU–CR (Meranti)',
+            iucnTags: ['VU', 'CR'],
+            action: 'law',
+            actionLabel: 'Penindakan / Pidana',
+            jumlah: '1.205 batang kayu ilegal',
+            desc: 'Pemalsuan Dokumen Kayu (Balikpapan, Jul 2026): Kemenhut mengungkap modus pemalsuan dokumen angkutan hasil hutan kayu di Balikpapan dengan barang bukti 1.205 batang kayu ulin dan meranti disita.'
+          }
+        ]
+      }
+    ];
+
+    const state = {
+      actionFilter: 'ALL',
+      iucnFilter: 'ALL',
+      search: '',
+      selectedYear: null,
+      expandedYears: new Set([2016, 2026])
+    };
+
+    function matchesEntry(entry) {
+      if (state.actionFilter !== 'ALL' && entry.action !== state.actionFilter) return false;
+      if (state.iucnFilter !== 'ALL' && !entry.iucnTags.includes(state.iucnFilter)) return false;
+      if (state.search.trim() !== '') {
+        const q = state.search.trim().toLowerCase();
+        const hay = [entry.species, entry.scientific, entry.legal, entry.iucnLabel, entry.jumlah, entry.desc, entry.note || ''].join(' ').toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    }
+
+    function getFilteredYearData() {
+      const hasActiveEntryFilter = state.actionFilter !== 'ALL' || state.iucnFilter !== 'ALL' || state.search.trim() !== '';
+      return CHRONOLOGY_DATA.map(y => {
+        if (state.selectedYear !== null && y.year !== state.selectedYear) return null;
+        if (y.isGap) {
+          return hasActiveEntryFilter ? null : { ...y, visibleEntries: [] };
+        }
+        const visible = y.entries.filter(matchesEntry);
+        if (visible.length === 0) return null;
+        return { ...y, visibleEntries: visible };
+      }).filter(Boolean);
+    }
+
+    function getUniqueBadges(entries) {
+      const set = new Set();
+      entries.forEach(e => e.iucnTags.forEach(t => set.add(t)));
+      return Array.from(set);
+    }
+
+    function renderIucnBadge(tag, customText) {
+      const labels = { CR: 'CR', EN: 'EN', VU: 'VU', NTLC: 'NT / LC', MULTI: 'Beragam' };
+      return `<span class="badge badge-${tag}">${customText || labels[tag] || tag}</span>`;
+    }
+
+    function renderTimeline() {
+      const track = document.getElementById('timelineTrack');
+      const maxEntries = 8;
+      const filteredMap = new Map();
+      getFilteredYearData().forEach(y => filteredMap.set(y.year, y.visibleEntries.length));
+
+      track.innerHTML = CHRONOLOGY_DATA.filter(y => !y.isGap).map(y => {
+        const isActive = state.selectedYear === y.year;
+        const isVisible = filteredMap.has(y.year);
+        if (y.isGap) {
+          return `
+            <button type="button" class="tl-node gap ${isActive ? 'active' : ''}" data-year="${y.year}" title="${y.year}: Data publik belum tersedia">
+              <span class="tl-count">—</span>
+              <div class="tl-bar-slot"><div class="tl-bar"></div></div>
+              <span class="tl-year tabular">${y.year}</span>
+              <span class="tl-gap-lbl">Data publik belum tersedia</span>
+            </button>
+          `;
+        }
+        const h = Math.max(24, Math.round((y.entries.length / maxEntries) * 100));
+        const hasCR = y.entries.some(e => e.iucnTags.includes('CR'));
+        return `
+          <button type="button" class="tl-node ${isActive ? 'active' : ''} ${!isVisible ? 'dimmed' : ''}" data-year="${y.year}" title="Klik untuk menuju tahun ${y.year} (${y.entries.length} kasus)">
+            <span class="tl-count tabular">${y.entries.length} kasus</span>
+            <div class="tl-bar-slot"><div class="tl-bar ${hasCR ? 'has-cr' : ''}" style="height:${h}px;"></div></div>
+            <span class="tl-year tabular">${y.year}</span>
+          </button>
+        `;
+      }).join('');
+
+      track.querySelectorAll('.tl-node').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const yr = Number(btn.dataset.year);
+          state.selectedYear = state.selectedYear === yr ? null : yr;
+          if (state.selectedYear !== null) {
+            state.expandedYears.add(yr);
+          }
+          renderAll();
+          const el = document.getElementById(`year-card-${yr}`);
+          if (el) {
+            el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        });
+      });
+    }
+
+    function renderYears() {
+      const container = document.getElementById('yearsList');
+      const list = getFilteredYearData();
+
+      if (list.length === 0) {
+        container.innerHTML = `
+          <div class="empty-box">
+            <p style="font-weight:700; color:var(--forest); margin-bottom:6px;">Tidak ada catatan yang cocok dengan filter atau pencarian ini.</p>
+            <p style="font-size:0.86rem; margin-bottom:14px;">Coba ubah filter jenis tindakan, status IUCN, atau kata kunci pencarian.</p>
+            <button type="button" class="btn-subtle" id="emptyResetBtn">Tampilkan Semua Tahun</button>
+          </div>
+        `;
+        document.getElementById('emptyResetBtn').addEventListener('click', resetAllFilters);
+        return;
+      }
+
+      container.innerHTML = list.map(y => {
+        if (y.isGap) {
+          return `
+            <article id="year-card-${y.year}" class="year-card gap-card">
+              <div class="year-header">
+                <div class="year-badge">
+                  <span class="y tabular">${y.year}</span>
+                  <span class="c">Kosong</span>
+                </div>
+                <div class="year-summary">
+                  <div class="year-summary-title">${y.gapText}</div>
+                </div>
+              </div>
+            </article>
+          `;
+        }
+
+        const isExp = state.expandedYears.has(y.year) || state.search.trim() !== '' || state.selectedYear === y.year;
+        const speciesPreview = Array.from(new Set(y.visibleEntries.map(e => e.species.split(' (')[0]))).join(' · ');
+        const uniqueIucn = getUniqueBadges(y.visibleEntries);
+
+        const entriesHtml = y.visibleEntries.map(e => {
+          const actClass = e.action === 'law' ? 'badge-law' : (e.action === 'rehab' ? 'badge-rehab' : 'badge-evac');
+          return `
+            <div class="entry-item cat-${e.action}">
+              <div class="entry-top">
+                <div>
+                  <div class="entry-species">
+                    ${e.species}${e.scientific ? ` <em>(${e.scientific})</em>` : ''}
+                  </div>
+                  ${e.note ? `<span class="entry-note-tag">${e.note}</span>` : ''}
+                </div>
+                <div class="year-badges-row">
+                  <span class="badge ${actClass}">${e.actionLabel}</span>
+                  ${e.iucnTags.map(t => renderIucnBadge(t, e.iucnTags.length === 1 ? e.iucnLabel : undefined)).join('')}
+                </div>
+              </div>
+              <div class="entry-meta-line">
+                <span><strong>Status Hukum:</strong> ${e.legal}</span>
+                <span><strong>Status IUCN:</strong> ${e.iucnLabel}</span>
+              </div>
+              <div class="entry-jumlah tabular">${e.jumlah}</div>
+              <p class="entry-desc">${e.desc}</p>
+            </div>
+          `;
+        }).join('');
+
+        return `
+          <article id="year-card-${y.year}" class="year-card ${isExp ? 'expanded' : ''}">
+            <button type="button" class="year-header" aria-expanded="${isExp}" data-toggle-year="${y.year}">
+              <div class="year-badge">
+                <span class="y tabular">${y.year}</span>
+              </div>
+              <div class="year-summary">
+                <div class="year-summary-title">${speciesPreview}</div>
+                <div class="year-badges-row">
+                  <span style="font-size:0.74rem; color:var(--text-muted); margin-right:4px;">${y.subtitle}</span>
+                  ${uniqueIucn.map(t => renderIucnBadge(t)).join('')}
+                </div>
+              </div>
+              <div class="year-chevron-wrap">
+                <span class="year-chevron" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+                </span>
+              </div>
+            </button>
+            <div class="year-body">
+              <div class="entries-stack">${entriesHtml}</div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      container.querySelectorAll('[data-toggle-year]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const yr = Number(btn.dataset.toggleYear);
+          if (state.expandedYears.has(yr)) {
+            state.expandedYears.delete(yr);
+          } else {
+            state.expandedYears.add(yr);
+          }
+          renderYears();
+        });
+      });
+
+      updateExpandAllButtonLabel();
+    }
+
+    function updateExpandAllButtonLabel() {
+      const btn = document.getElementById('btnToggleExpandAll');
+      const activeYears = CHRONOLOGY_DATA.filter(y => !y.isGap).map(y => y.year);
+      const allOpen = activeYears.every(yr => state.expandedYears.has(yr));
+      btn.textContent = allOpen ? 'Tutup Semua Kartu' : 'Buka Semua Kartu';
+    }
+
+    function resetAllFilters() {
+      state.actionFilter = 'ALL';
+      state.iucnFilter = 'ALL';
+      state.search = '';
+      state.selectedYear = null;
+      document.getElementById('searchInput').value = '';
+      syncFilterChips();
+      renderAll();
+    }
+
+    function syncFilterChips() {
+      document.querySelectorAll('#actionFilters .chip').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.action === state.actionFilter);
+      });
+      document.querySelectorAll('#iucnFilters .chip').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.iucn === state.iucnFilter);
+      });
+    }
+
+    function renderAll() {
+      renderTimeline();
+      renderYears();
+    }
+
+    // Event bindings
+    document.querySelectorAll('#actionFilters .chip').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.actionFilter = btn.dataset.action;
+        state.selectedYear = null;
+        syncFilterChips();
+        renderAll();
+      });
+    });
+
+    document.querySelectorAll('#iucnFilters .chip').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.iucnFilter = btn.dataset.iucn;
+        state.selectedYear = null;
+        syncFilterChips();
+        renderAll();
+      });
+    });
+
+    document.getElementById('searchInput').addEventListener('input', e => {
+      state.search = e.target.value;
+      state.selectedYear = null;
+      renderAll();
+    });
+
+    document.getElementById('btnShowAllYears').addEventListener('click', resetAllFilters);
+
+    document.getElementById('btnToggleExpandAll').addEventListener('click', () => {
+      const activeYears = CHRONOLOGY_DATA.filter(y => !y.isGap).map(y => y.year);
+      const allOpen = activeYears.every(yr => state.expandedYears.has(yr));
+      if (allOpen) {
+        state.expandedYears.clear();
+      } else {
+        activeYears.forEach(yr => state.expandedYears.add(yr));
+      }
+      renderYears();
+    });
+
+    // Init
+    renderAll();
+  </script>
+</body>
+</html>
